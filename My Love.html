@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Message For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #2a0845, #6441a5, #b06ab3);
+    background-size: 300% 300%;
+    animation: gradientShift 15s ease infinite;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #3d1c56;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: rgba(220, 20, 60, 0.8); /* rich crimson red */
+    transform: rotate(45deg);
+    animation: float 14s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: rgba(220, 20, 60, 0.8); /* same red */
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Glass Card */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 70px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 700px;
+    box-shadow: 0 25px 60px rgba(75, 0, 130, 0.35);
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    color: #5a189a;
+    letter-spacing: 1px;
+}
+
+/* Animated Name */
+.name {
+    font-size: 3.5em;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    background: linear-gradient(45deg, #9d4edd, #ff4da6, #7b2cbf);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 4s ease infinite;
+    margin-bottom: 30px;
+}
+
+@keyframes glow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.message {
+    font-size: 1.15em;
+    line-height: 1.8;
+    color: #4a235a;
+    min-height: 150px;
+}
+
+.footer {
+    margin-top: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3em;
+    color: #7b2cbf;
+    opacity: 0;
+    animation: fadeIn 3s ease forwards;
+    animation-delay: 7s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>HAPPY VALENTINE'S DAY 💜</h1>
+    <div class="name" id="name"></div>
+    <div class="message" id="message"></div>
+    <div class="footer">Ko Rata Too Much and I Appreciate you, My Love.</div>
+</div>
+
+<script>
+const herName = "RETHABILE"; // ← CHANGE HER NAME HERE
+document.getElementById("name").textContent = herName;
+
+const text = `
+You are the most beautiful blessing in my life.
+
+Your kindness, your smile, your heart —
+they make every day brighter and more meaningful.
+
+Today,
+I just want you to know how deeply I love and appreciate you.
+
+Loving you feels effortless.
+Being with you feels right.
+And choosing you will always be the easiest decision of my life.
+
+You are my forever.
+
+`;
+
+let index = 0;
+function typeWriter() {
+    if (index < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 35);
+    }
+}
+typeWriter();
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random() * 6 + 8) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 14000);
+}
+
+setInterval(createHeart, 1200);
+</script>
+
+</body>
+</html>
